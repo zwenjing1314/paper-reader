@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paper-reader"
+version = "0.1.0"
+description = "A minimal PDF -> Markdown/JSON parser for research papers."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Your Name" }
+]
+dependencies = [
+  "pymupdf>=1.24.9,<2.0.0",
+  "pydantic>=2.8.2,<3.0.0",
+  "orjson>=3.10.7,<4.0.0"
+]
+
+# 当用户通过 pip install 安装这个 Python 包后，系统会自动生成一个名为 paper-reader 的命令行可执行文件。用户
+# 在终端输入 paper-reader 时，实际会调用 paper_reader/cli.py 模块中的 main() 函数。
+[project.scripts]
+paper-reader = "paper_reader.cli:main"
+paper-ask = "paper_reader.ask:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.2,<9.0.0",
+  "pytest-cov>=5.0.0,<6.0.0",
+  "ruff>=0.6.4,<0.7.0",
+  "black>=24.8.0,<25.0.0"
+]
+api = [
+  "fastapi>=0.115.0,<1.0.0",
+  "uvicorn[standard]>=0.30.6,<1.0.0",
+  "sqlalchemy>=2.0.35,<3.0.0",
+  "python-multipart>=0.0.9,<1.0.0"
+]
+ocr = [
+  "pytesseract>=0.3.13,<1.0.0",
+  "pillow>=10.4.0,<11.0.0"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
